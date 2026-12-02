@@ -22,6 +22,8 @@ Add three safeguards:
   with Gitleaks first, then installs Java, Node, and uv and runs
   `npm run check`. CI uses the runner's installed Google Chrome and uploads the
   Playwright report if the job fails.
+- The check runner must launch its child commands correctly on both Windows
+  and POSIX CI runners.
 
 ## Constraints
 
@@ -42,4 +44,5 @@ Add three safeguards:
 - `.env` edit requests are denied, while unrelated files are unaffected.
 - Every branch push runs CI, with Gitleaks first and the full check suite after
   tool setup; failed runs retain any available Playwright report.
+- `npm run check` starts its child commands successfully on POSIX runners.
 - Each hook is exercised with a test that demonstrates its behavior.

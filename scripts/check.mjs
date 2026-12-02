@@ -15,7 +15,7 @@ function run(command, label) {
     cwd: rootDir,
     env: process.env,
     stdio: 'inherit',
-    shell: isWindows,
+    shell: true,
   })
   if (result.error) {
     if (command.startsWith('gitleaks ') && result.error.code === 'ENOENT') {

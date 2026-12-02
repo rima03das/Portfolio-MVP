@@ -11,6 +11,8 @@
 - `AGENTS.md` to document the enforced hook behavior.
 - `.github/workflows/ci.yml`, the Playwright configuration, and formatting
   scripts to run full checks on pushes and retain failed browser reports.
+- `scripts/check.mjs` to launch command strings through a shell on POSIX as well
+  as Windows.
 - `docs/status.md` to record implementation and verification.
 
 ## Order of work
@@ -34,6 +36,8 @@
   shell syntax can obscure indirect filesystem writes.
 - CI must preserve full Git history for Gitleaks and must make the CLI available
   to the existing `npm run check` scan.
+- `scripts/check.mjs` currently disables shell parsing on POSIX despite passing
+  whole command strings, which causes `ENOENT` before its checks can run.
 - Playwright's HTML reporter should only be enabled in CI; local runs should
   preserve their existing behavior.
 
@@ -68,6 +72,8 @@
   history and working-tree files before setting up Java, Node, and uv.
 - Install npm dependencies and run the full `npm run check` using the runner's
   Google Chrome. Upload the HTML Playwright report on job failure.
+- Run check commands through a shell on all supported platforms so command
+  strings are resolved on GitHub's POSIX runner.
 - Proof: validate workflow YAML and Playwright config, then run the full local
   check suite. GitHub-hosted runner execution remains the final integration
   check.
