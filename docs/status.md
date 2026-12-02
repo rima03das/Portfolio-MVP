@@ -61,7 +61,7 @@ Build a local portfolio web portal for a small artist to showcase artworks, mana
 - `npm run check:quick` passes all format, lint, type, secret-scanning, unit-test, and coverage checks.
 - `npm run check` passes the same checks plus end-to-end tests.
 - Frontend: 32 unit/component tests pass; line coverage is 92.77% (475/512), above the 80% threshold.
-- UI-test cleanup hooks are registered from their test modules, avoiding Vitest's intermittent missing-current-suite error from the shared setup file.
+- Windows check runners normalize drive-letter casing in child-process working directories to avoid duplicate Vitest runtime instances.
 - Backend: 14 unit and API integration tests pass; Checkstyle and JaCoCo gates pass.
 - Playwright: 2 browser E2E tests pass, covering the admin/viewer workflow, filtering/sorting, delete confirmation, session samples, refresh behavior, local image loading, and absence of external requests. E2E uses port 8081 to avoid conflicts with a running local app on port 8080.
 - Gitleaks history and working-tree scans pass with no findings.
@@ -78,7 +78,7 @@ Build a local portfolio web portal for a small artist to showcase artworks, mana
 ## Continuous integration
 
 - `.github/workflows/ci.yml` runs on every branch push. It installs and checksum-verifies Gitleaks, scans repository history and files before setting up Java, Node, or uv, then runs `npm run check`.
-- CI pins `astral-sh/setup-uv` to `v10.3.3` and installs the latest uv. Playwright uses the runner's installed Google Chrome and generates an HTML report uploaded when the job fails.
+- CI pins `astral-sh/setup-uv` to `v10.3.3`, installs the latest uv without caching (there are no Python dependency manifests), and uses the runner's installed Google Chrome. It uploads an HTML Playwright report when the job fails.
 - The check runner passes executable names and arguments separately to `spawnSync`, allowing POSIX runners to resolve `npm` and Gitleaks through `PATH`; Windows uses a shell only for `npm.cmd`.
 - No workflow secrets were added. Local `npm run check` and `npm run check:quick` pass. A hosted run on commit `8e43ec4` still failed and must be rerun after these fixes are pushed.
 

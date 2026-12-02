@@ -13,8 +13,8 @@
   scripts to run full checks on pushes and retain failed browser reports.
 - `scripts/check.mjs` to launch commands with explicit argument arrays, using a
   shell only when Windows needs to resolve `npm.cmd`.
-- `frontend/src/test/cleanup.ts` and component test entry points to register
-  Testing Library cleanup within each test module's suite context.
+- `scripts/check.mjs` and `scripts/run-tests.mjs` to normalize Windows drive
+  letter casing in child-process working directories before launching Vitest.
 - `docs/status.md` to record implementation and verification.
 
 ## Order of work
@@ -41,8 +41,11 @@
 - Passing an entire command line as the executable causes `ENOENT` on POSIX;
   pass the executable and arguments separately, and use the shell only for
   Windows `.cmd` scripts.
-- Registering Vitest lifecycle hooks from `setupFiles` can fail to find the
-  current suite; register UI cleanup hooks from the test modules instead.
+- Vitest on Windows can load duplicate runtime instances when the process
+  working directory uses a lowercase drive letter; normalize the child-process
+  working directory casing to match Vite's module paths.
+- The repository has no Python dependency manifests, so disable uv's cache
+  instead of asking the action to search for cache keys.
 - Playwright's HTML reporter should only be enabled in CI; local runs should
   preserve their existing behavior.
 

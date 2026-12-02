@@ -3,7 +3,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { resolveJavaHome } from './java-home.mjs'
 
-const rootDir = fileURLToPath(new URL('../', import.meta.url))
+const rootDir = fileURLToPath(new URL('../', import.meta.url)).replace(
+  /^([a-z]):/,
+  (_, drive) => `${drive.toUpperCase()}:`,
+)
 const isWindows = process.platform === 'win32'
 const quick = process.argv.includes('--quick')
 process.env.JAVA_HOME = resolveJavaHome()
