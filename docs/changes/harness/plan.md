@@ -9,6 +9,7 @@
 - `.github/hooks/quality-gates.json` and supporting scripts for Copilot
   turn-end validation and `.env` edit protection.
 - `AGENTS.md` to document the enforced hook behavior.
+- `docs/IMPROVE.md` to define the Deploy-stage harness improvement step.
 - `.github/workflows/ci.yml`, the Playwright configuration, and formatting
   scripts to run full checks on pushes and retain failed browser reports.
 - `scripts/check.mjs` to launch commands with explicit argument arrays, using a

@@ -8,6 +8,9 @@ coding-agent turn ends. The repository also needs push-time CI that catches
 secrets before installing the rest of the toolchain and runs the full checks.
 Agent tools also need an explicit guard against modifying `.env`.
 
+The repository also needs a deployment harness review step that records
+recurring mistakes and checks, then keeps the improvement process current.
+
 ## Goal
 
 Add three safeguards:

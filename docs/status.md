@@ -70,6 +70,7 @@ Build a local portfolio web portal for a small artist to showcase artworks, mana
 
 ## Contributor hooks
 
+- `docs/IMPROVE.md` defines the Deploy-stage review step; `AGENTS.md` invokes it after review fixes and before merge.
 - Lefthook 2.2.2 is configured as a Git pre-commit hook. A staged Markdown fixture was reformatted and passed frontend lint/type checks, backend Checkstyle/compile, and staged Gitleaks; the hook did not run tests.
 - Copilot `agentStop` was exercised with simulated passing and failing check commands. Failures were returned in the block reason, and a subsequent `stop_hook_active` event was allowed.
 - Copilot `preToolUse` was exercised with `.env` edit, patch, and shell-command payloads; `.env.example`, unrelated files, and read-only access were allowed.
