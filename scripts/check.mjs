@@ -9,16 +9,16 @@ const npm = isWindows ? 'npm.cmd' : 'npm'
 const quick = process.argv.includes('--quick')
 process.env.JAVA_HOME = resolveJavaHome()
 
-function run(command, label) {
+function run(command, args, label, shell = false) {
   console.log(`\n> ${label}`)
-  const result = spawnSync(command, {
+  const result = spawnSync(command, args, {
     cwd: rootDir,
     env: process.env,
     stdio: 'inherit',
-    shell: true,
+    shell,
   })
   if (result.error) {
-    if (command.startsWith('gitleaks ') && result.error.code === 'ENOENT') {
+    if (command === 'gitleaks' && result.error.code === 'ENOENT') {
       console.error(
         'Gitleaks CLI is required. Install the official binary from https://github.com/gitleaks/gitleaks/releases and add it to PATH.',
       )
@@ -37,16 +37,28 @@ for (const script of [
   'lint:ts',
   'typecheck',
 ]) {
-  run(`${npm} --prefix frontend run ${script}`, `frontend ${script}`)
+  run(
+    npm,
+    ['--prefix', 'frontend', 'run', script],
+    `frontend ${script}`,
+    isWindows,
+  )
 }
 
 run(
-  'gitleaks git --config .gitleaks.toml .',
+  'gitleaks',
+  ['git', '--config', '.gitleaks.toml', '.'],
   'Gitleaks repository history scan',
 )
-run('gitleaks dir --config .gitleaks.toml .', 'Gitleaks working-tree scan')
+run(
+  'gitleaks',
+  ['dir', '--config', '.gitleaks.toml', '.'],
+  'Gitleaks working-tree scan',
+)
 
 run(
-  quick ? `${npm} run test:quick` : `${npm} test`,
+  npm,
+  ['run', quick ? 'test:quick' : 'test'],
   quick ? 'quick checks' : 'full checks',
+  isWindows,
 )
