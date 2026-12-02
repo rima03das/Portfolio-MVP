@@ -41,8 +41,8 @@
 - Passing an entire command line as the executable causes `ENOENT` on POSIX;
   pass the executable and arguments separately, and use the shell only for
   Windows `.cmd` scripts.
-- The checked-in POSIX Maven wrapper lacks its executable bit; invoke it with
-  `sh` on POSIX and use `mvnw.cmd` on Windows.
+- The POSIX Maven wrapper must be tracked as executable because startup, reset,
+  formatting, and end-to-end startup execute it directly on Linux.
 - Vitest on Windows can load duplicate runtime instances when the process
   working directory uses a lowercase drive letter; normalize the child-process
   working directory casing to match Vite's module paths.
