@@ -30,7 +30,10 @@ function run(command) {
 const quote = (value) =>
   isWindows ? `"${value}"` : `'${value.replace(/'/g, "'\\''")}'`
 await run(`${isWindows ? 'npm.cmd' : 'npm'} --prefix frontend test`)
-await run(`${quote(wrapper)} -f backend/pom.xml verify`)
+const mavenCommand = isWindows
+  ? `${quote(wrapper)} -f backend/pom.xml verify`
+  : `sh ${quote(wrapper)} -f backend/pom.xml verify`
+await run(mavenCommand)
 if (!quick) {
   await run(`${isWindows ? 'npm.cmd' : 'npm'} --prefix frontend run test:e2e`)
 }

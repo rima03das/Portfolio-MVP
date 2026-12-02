@@ -80,7 +80,8 @@ Build a local portfolio web portal for a small artist to showcase artworks, mana
 - `.github/workflows/ci.yml` runs on every branch push. It installs and checksum-verifies Gitleaks, scans repository history and files before setting up Java, Node, or uv, then runs `npm run check`.
 - CI pins `astral-sh/setup-uv` to `v10.3.3`, installs the latest uv without caching (there are no Python dependency manifests), and uses the runner's installed Google Chrome. It uploads an HTML Playwright report when the job fails.
 - The check runner passes executable names and arguments separately to `spawnSync`, allowing POSIX runners to resolve `npm` and Gitleaks through `PATH`; Windows uses a shell only for `npm.cmd`.
-- No workflow secrets were added. Local `npm run check` and `npm run check:quick` pass. A hosted run on commit `8e43ec4` still failed and must be rerun after these fixes are pushed.
+- `scripts/run-tests.mjs` invokes the POSIX Maven wrapper through `sh`, avoiding an executable permission requirement; Windows continues to use `mvnw.cmd`.
+- No workflow secrets were added. Local `npm run check` and `npm run check:quick` pass. Hosted CI must be rerun after the POSIX wrapper change is pushed.
 
 ## Definition of done
 
